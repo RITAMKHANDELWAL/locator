@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Database</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h2><span class="gold">Manage</span> Faculty</h2>
+    <a href="/dashboard">Back</a>
+</div>
+
+<div class="container">
+
+<form method="POST">
+    <input name="name" placeholder="Name">
+    <input name="dept" placeholder="Department">
+    <input name="room" placeholder="Room">
+    <input name="lat" placeholder="Latitude">
+    <input name="lng" placeholder="Longitude">
+    <button>Add Faculty</button>
+</form>
+
+</div>
+
+<div class="grid">
+{% for f in faculty %}
+<div class="card">
+    <h3>{{ f[1] }}</h3>
+    <p>{{ f[2] }}</p>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+#map { height:400px; border-radius:15px; }
+</style>
+</head>
+
+<body>
+
+<div style="padding:20px;">
+
+<h2>Welcome {{ user }}</h2>
+<a href="/logout">Logout</a>
+
+<!-- FLASH -->
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<p>{{ messages[0] }}</p>
+{% endif %}
+{% endwith %}
+
+<div class="card">
+<h3>Add Faculty</h3>
+
+<form method="POST">
+<input name="name" placeholder="Name">
+<input name="department" placeholder="Department">
+<input id="lat" name="lat" placeholder="Latitude">
+<input id="lng" name="lng" placeholder="Longitude">
+<button>Add</button>
+</form>
+
+<button onclick="getLocation()">📍 Use My Location</button>
+</div>
+
+<div class="card">
+<div id="map"></div>
+</div>
+
+<div class="card">
+<h3>Faculty List</h3>
+
+{% for f in data %}
+<p>
+{{ f[1] }} ({{ f[2] }})
+<a href="/delete/{{ f[0] }}">❌ Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+<script>
+var map = L.map('map').setView([28.6,77.2],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+var data = {{ data|tojson }};
+
+data.forEach(f=>{
+    L.marker([f[3],f[4]])
+    .addTo(map)
+    .bindPopup(f[1]);
+});
+
+// CLICK MAP
+map.on('click', e=>{
+    document.getElementById("lat").value = e.latlng.lat;
+    document.getElementById("lng").value = e.latlng.lng;
+});
+
+// GPS
+function getLocation(){
+    navigator.geolocation.getCurrentPosition(pos=>{
+        document.getElementById("lat").value = pos.coords.latitude;
+        document.getElementById("lng").value = pos.coords.longitude;
+    });
+}
+</script>
+
+</body>
+</html>
